@@ -98,6 +98,43 @@ $("records").innerHTML =
     document.querySelector(`path[data-n="${b.dataset.n}"]`).classList.toggle("dim", b.classList.contains("off")); };
 })();
 
+
+/* ===== CONSULTAS ===== */
+const lista = (arr, vacio) => arr.length ? arr.join(" · ") : vacio;
+const multasPend = s => J.flatMap(j => j.rows.filter(r => r.name==s.name && !r.pagada).map(r => `J${j.n} (${eur(r.e)})`));
+const mesesPend = s => MESES.filter(m => m[1].includes(s.name)).map(m => m[0]);
+const QS = [
+ ["Resumen de todo", s => ({table:[
+   ["Puntos", s.pts+" pts"],["Posición", (byPts.indexOf(s)+1)+"º"],
+   ["Debo en total", eur(s.debe)],["He pagado", eur(s.pag)],["Me falta", eur(s.pend)]]})],
+ ["¿Cuántos puntos tengo?", s => ({big:s.pts+" pts", txt:`En ${pj} jornadas. Media de ${(s.pts/pj).toFixed(1)} por jornada.`})],
+ ["¿En qué posición voy?", s => { const i = byPts.indexOf(s)+1;
+   return {big:i+"º", txt: i==1 ? "Vas de líder." : `A ${byPts[0].pts-s.pts} puntos del líder (${byPts[0].name}).`}; }],
+ ["¿Cuánto tengo que pagar en total?", s => ({big:eur(s.debe), txt:`Multas: ${eur(s.mult)} · Cuotas: ${eur(s.cuotasDebe)} (hasta ahora).`})],
+ ["¿Cuánto he pagado?", s => ({big:eur(s.pag), txt:`Multas: ${eur(s.multPag)} · Cuotas: ${eur(s.cuotasPag)}.`})],
+ ["¿Cuánto me falta por pagar?", s => ({big:eur(s.pend), txt: s.pend>0 ? `Multas: ${eur(s.mult-s.multPag)} · Cuotas: ${eur(s.cuotasDebe-s.cuotasPag)}.` : "Estás al día. 🎉"})],
+ ["¿Qué multas de jornada tengo pendientes?", s => { const l = multasPend(s); return {big:l.length+(l.length==1?" multa":" multas"), txt:lista(l,"No tienes ninguna pendiente. 🎉")}; }],
+ ["¿Qué meses me faltan por pagar?", s => { const l = mesesPend(s); return {big:l.length+(l.length==1?" mes":" meses"), txt:lista(l,"Estás al día con las cuotas. 🎉")}; }],
+ ["¿Cuántas veces he quedado primero?", s => ({big:s.w, txt:`Segundo: ${s.seg} · Tercero: ${s.ter} · En el top 5: ${s.top5}.`})],
+ ["¿Cuántas veces he quedado último?", s => ({big:s.last, txt:`En ${pj} jornadas jugadas.`})],
+ ["¿Cuál ha sido mi mejor jornada?", s => ({big:s.best.p+" pts", txt:`Fue la jornada ${s.best.n}.`})],
+ ["¿Cuál ha sido mi peor jornada?", s => ({big:s.worst.p+" pts", txt:`Fue la jornada ${s.worst.n}.`})],
+ ["¿Cuánto he pagado en multas de jornada?", s => ({big:eur(s.mult), txt:`De los cuales ya has pagado ${eur(s.multPag)}.`})]
+];
+$("qNom").innerHTML = [...TODOS].sort((a,b) => a.localeCompare(b,"es")).map(n => `<option>${n}</option>`).join("");
+$("qPre").innerHTML = QS.map((q,i) => `<option value="${i}">${q[0]}</option>`).join("");
+try { const g = localStorage.getItem("qNom"); if (g && S[g]) $("qNom").value = g; } catch(e) {}
+function consulta(){
+  const s = S[$("qNom").value]; if (!s) return;
+  try { localStorage.setItem("qNom", s.name); } catch(e) {}
+  const r = QS[+$("qPre").value][1](s);
+  $("qRes").innerHTML = r.table
+    ? `<table>${r.table.map(f => `<tr><td>${f[0]}</td><td class="hi">${f[1]}</td></tr>`).join("")}</table>`
+    : `<div class="big">${r.big}</div><p>${r.txt}</p>`;
+}
+$("qNom").onchange = $("qPre").onchange = consulta;
+consulta();
+
 /* ===== NAVEGACIÓN ===== */
 $("tabs").onclick = e => { const b = e.target.closest("button"); if (!b) return;
   document.querySelectorAll("section,#tabs button").forEach(x => x.classList.remove("on"));
