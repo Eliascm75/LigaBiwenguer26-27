@@ -60,7 +60,7 @@ $("tMeses").innerHTML = `<table><tr><th>Jugador</th>${MESES.map(m=>`<th>${m[0].s
 $("tJornadas").innerHTML = `<table><tr><th>Jugador</th>${J.map(j=>`<th>J${j.n}</th>`).join("")}<th>Total</th></tr>` +
   names.map(n => `<tr><td>${n}</td>${J.map(j => {
     const r = j.rows.find(x => x.name==n);
-    return r.e==0 ? `<td>·</td>` : `<td class="${r.pagada?"ok":"no"}">${r.e}</td>`;
+    return r.e==0 ? `<td>·</td>` : `<td class="${r.pagada?"ok":"no"}">${String(r.e).replace(".",",")}</td>`;
   }).join("")}<td class="hi">${eur(S[n].mult)}</td></tr>`).join("") + "</table>";
 
 /* ===== CLASIFICACIÓN ===== */
