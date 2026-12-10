@@ -29,9 +29,9 @@ const MULTAS_SIN_PAGAR = {
 10:["Antonio","Carlos"],
 11:["Luis","Pablo Blanco"],
 12:["Luis","Carlos"],
-13:["Carlos","Pablo Blanco","Joaquin"],
+13:["Carlos","Pablo Blanco"],
 14:["Pablo Rubio","Antonio","Pablo Blanco","Carlos"],
-15:["Joaquin","Montoto","Pablo Rubio","Pepe","Pablo Blanco","Luis"]
+15:["Montoto","Pablo Rubio","Pepe","Pablo Blanco","Luis"]
 };
 
 // Cuotas mensuales: [mes, jugadores que NO han pagado]
@@ -41,6 +41,6 @@ const MESES = [
  ["Agosto", []],
  ["Septiembre", []],
  ["Octubre", ["Carlos","Montoto","Luis"]],
- ["Noviembre", sinPagar("Antonio","Diego","Pablo Rubio","Pepe","Elías")],
- ["Diciembre", sinPagar("Diego","Pepe","Elías")]
+ ["Noviembre", sinPagar("Antonio","Diego","Pablo Rubio","Pepe","Elías", "Joaquin")],
+ ["Diciembre", sinPagar("Diego","Pepe","Elías", "Joaquin")]
 ];
