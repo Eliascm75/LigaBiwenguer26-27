@@ -33,7 +33,7 @@ const MULTAS_SIN_PAGAR = {
 13:["Carlos"],
 14:["Pablo Rubio","Antonio", "Carlos"],
 15:["Montoto","Pablo Rubio","Pepe","Luis"],
-16:["Elias", "Pepe", "Antonio", "Carlos", "Luis"]
+16:["Elías", "Pepe", "Antonio", "Carlos", "Luis"]
 };
 
 // Cuotas mensuales: [mes, jugadores que NO han pagado]
