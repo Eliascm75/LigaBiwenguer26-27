@@ -20,7 +20,7 @@ const RAW = {
 13:"Montoto,0,101;Luis,0,97;Pablo Rubio,0,89;Elías,0,75;Diego,0,74;Pepe,1,70;Carlos,1,64;Pablo Blanco,2,59;Antonio,3,52;Joaquin,3,50",
 14:"Elías,0,103;Montoto,0,96;Joaquin,0,95;Diego,0,92;Luis,0,90;Pablo Rubio,1,85;Antonio,1,85;Pepe,2,84;Pablo Blanco,3,72;Carlos,3,60",
 15:"Antonio,0,91;Carlos,0,86;Diego,0,85;Elías,0,84;Joaquin,0.5,81;Montoto,0.5,81;Pablo Rubio,1,77;Pepe,2,45;Pablo Blanco,3,41;Luis,3,36",
-16:"Montoto,0,103;Pablo Rubio,0,95;Joaquin,0,94;Pablo Blanco,0,93;Diego,0,81;Elias,1,78;Pepe,1,77;Antonio,2,75;Carlos,3,70;Luis,3,68"
+16:"Montoto,0,103;Pablo Rubio,0,95;Joaquin,0,94;Pablo Blanco,0,93;Diego,0,81;Elías,1,78;Pepe,1,77;Antonio,2,75;Carlos,3,70;Luis,3,68"
 };
 
 // Multas NO pagadas todavía (rojo en el documento): jornada -> jugadores
